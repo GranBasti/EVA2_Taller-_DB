@@ -1,0 +1,26 @@
+{
+  "name": "pisys-backend",
+  "version": "1.0.0",
+  "description": "PISYS - Backend monolítico (Node.js) para el portal de empleo y la gestión de reclutamiento. Oracle + MongoDB + IA (Gemini).",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.5"
+  },
+  "main": "src/index.js",
+  "scripts": {
+    "start": "node src/index.js",
+    "dev": "node --watch src/index.js",
+    "test": "node --test test/*.test.js",
+    "coverage": "node --test --experimental-test-coverage --test-coverage-lines=85 --test-coverage-include='src/**/*.js' test/*.test.js",
+    "crear-usuario": "node scripts/crear-usuario.js",
+    "fijar-password": "node scripts/fijar-password.js"
+  },
+  "optionalDependencies": {
+    "mongodb": "^6.10.0",
+    "oracledb": "^6.7.0"
+  },
+  "dependencies": {
+    "mongosh": "^2.14.4"
+  }
+}

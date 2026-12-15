@@ -1,0 +1,19 @@
+# Despliegue en Render (plan gratuito de demostración). Verifique límites vigentes antes de usarlo.
+services:
+  - type: web
+    name: pisys-api
+    runtime: docker
+    plan: free
+    healthCheckPath: /api/salud
+    envVars:
+      - { key: NODE_ENV, value: production }
+      - { key: JWT_SECRET, generateValue: true }
+      - { key: CORS_ORIGIN, sync: false }        # URL del frontend desplegado
+      - { key: PUBLIC_URL, sync: false }         # misma URL (se usa en los enlaces de pruebas)
+      - { key: DB_MODE, value: memory }          # demo; use "oracle" con una base accesible desde internet
+      - { key: DOCS_MODE, value: memory }        # "mongo" con MongoDB Atlas (variable MONGO_URI)
+      - { key: AI_PROVIDER, value: mock }        # "gemini" con GEMINI_API_KEY
+      - { key: GEMINI_API_KEY, sync: false }
+      - { key: SEED_DEMO, value: "true" }        # datos ficticios; quitar en uso real
+      - { key: SEED_PASSWORD, sync: false }
+      - { key: STORAGE_DIR, value: /app/storage }  # disco efímero en el plan gratuito: los CV se pierden al reiniciar
